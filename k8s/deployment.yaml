@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harness_prac
+  labels:
+    app: harness_prac
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: harness_prac
+  template:
+    metadata:
+      labels:
+        app: harness_prac
+    spec:
+      containers:
+      - name: harness_prac
+        image: alwinjames7/harness_prac:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 2
+          periodSeconds: 5
